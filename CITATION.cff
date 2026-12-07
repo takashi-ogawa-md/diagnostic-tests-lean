@@ -1,0 +1,91 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "diagnostic-tests-lean: Machine-checked proofs on the arithmetic of binary diagnostic tests"
+abstract: >-
+  Lean 4 (Mathlib) proofs about binary diagnostic tests with prevalence, sensitivity and
+  specificity as real numbers (Lean's convention x / 0 = 0 is used; the README gives examples of
+  statements that also cover a zero denominator, where they have no clinical meaning). In this
+  summary prevalence, sensitivity and specificity lie in [0, 1]. Basics: for a prevalence in
+  [0, 1), post-test odds equal pre-test odds times the positive (specificity < 1) or negative
+  (specificity > 0) likelihood ratio; the positive predictive value is non-decreasing in the
+  prevalence (strictly increasing if sensitivity > 0 and specificity < 1) and the negative
+  predictive value non-increasing (strictly decreasing if specificity > 0 and sensitivity < 1);
+  for a prevalence strictly between 0 and 1, PPV exceeds the prevalence if and only if
+  sensitivity + specificity > 1, and (for specificity < 1) if and only if LR+ > 1; PPV <= LR+
+  times prevalence when specificity < 1 and sensitivity + specificity >= 1; agreement with
+  TP/(TP+FP) and TN/(TN+FN) from a count table with at least one diseased and one non-diseased
+  person, when prevalence, sensitivity and specificity are the proportions of that same table,
+  the prevalence being the proportion of diseased in it (an identity of the formulas; as
+  clinical predictive values the PPV also needs TP + FP > 0 and the NPV TN + FN > 0; in a sample
+  whose proportion of diseased differs from the prevalence of interest, such as a case-control
+  sample, TP/(TP+FP) and TN/(TN+FN) need not be the PPV and NPV of that population); for two
+  positive results, under conditional
+  independence given disease status and with both false-positive rates positive, the likelihood
+  ratio of "both positive" is the product of the two positive likelihood ratios. Combining two
+  tests: with the covariance c of the 0/1 indicators of the positive results among the
+  diseased, c = P(both positive | disease) - se1 se2 (se1, se2 the sensitivities; a
+  covariance, not a correlation coefficient), the serial ("both positive") sensitivity is the independence value plus c and
+  the parallel ("either positive") sensitivity the independence value minus c; for the
+  specificities, with the covariance among the non-diseased,
+  P(both positive | no disease) - f1 f2 (f1, f2 the false-positive rates), the signs are
+  reversed (serial minus, parallel plus); Frechet bounds for all
+  four, each sharp (every value in each range is attained by a joint distribution with the given
+  single-test values; for the two specificities this follows from the theorem on 2x2 tables by
+  a change of variables and is not stated as a separate theorem). Two positive results: with
+  a = P(both positive | disease) and b = P(both positive | no disease), the post-test
+  probability pi a / (pi a + (1 - pi) b) is, for pi the prevalence in [0, 1] and
+  a, b >= 0, non-decreasing in a and non-increasing in b
+  (strictly increasing in a when 0 < pi < 1 and b > 0, strictly decreasing in b when
+  0 < pi < 1 and a > 0), giving Frechet lower and upper bounds for the Lean function bothPos,
+  which is 0 when P(both positive) = pi a + (1 - pi) b = 0 (these are bounds; the theorems do
+  not say that every value between them occurs). Both bounds are attained as values of
+  bothPos. The proofs build, for the lower end, tables with a = max(0, se1 + se2 - 1) and
+  b = min(f1, f2), and for the upper end, tables with a = min(se1, se2) and
+  b = max(0, f1 + f2 - 1) (se1, se2 the
+  sensitivities, f1, f2 the false-positive rates; the statements record only the marginals and
+  the value); an end is a clinical post-test probability when P(both positive) > 0 on the tables
+  for that end (if it is 0 there, another pair of tables may still give the same number as a
+  clinical post-test probability). For pre-test 10 % and two tests with sensitivity and
+  specificity 90 %: 90 % if conditionally independent, 50 % if completely dependent (in both
+  groups the second test gives the same result as the first), at least 8/17 and at most 1 in
+  general, with P(both positive) > 0 on the tables for each end. When the sensitivities and
+  false-positive rates are nonzero and P(both positive | no disease) > 0, the true likelihood
+  ratio of "both positive" is the product of the two positive likelihood ratios times a ratio of
+  dependence factors (the underlying identity also holds in Lean when P(both positive | no disease) = 0,
+  where its value 0 is not a likelihood ratio). Thresholds: with B > 0 the net gain from treating
+  a patient who has the disease (the benefit minus the harm of treatment in that patient) and
+  H > 0 the net loss from treating a patient who does not have it, both compared with not
+  treating (expected values are taken relative to treating nobody; for example, a gross benefit
+  of 3 in a patient with the disease and a harm of 1 for every treated patient give B = 2,
+  H = 1 and the threshold 1/3),
+  treating is strictly better than not treating if and only if the probability of disease p
+  exceeds H/(H+B) (equal at the threshold); with a test without harm or cost of its
+  own, with sensitivity and specificity in [0, 1] and sensitivity + specificity > 1, the
+  strategy "test, and treat only those who test positive" beats treat-all and treat-none if and
+  only if the pre-test probability lies strictly between the two testing thresholds; net
+  benefit at the threshold probability H/(H+B), which lies in (0, 1), is the expected value
+  divided by B (the net-benefit weight p_t/(1 - p_t) is meaningful only for 0 <= p_t < 1). An
+  axiom audit (DiagTest/Axioms.lean) makes the build fail if a theorem or definition of the
+  main modules or of the witness module (internal names, including private lemmas, and equation
+  lemmas are skipped) depends on an axiom other than propext, Classical.choice and Quot.sound,
+  or if the theorem counts change. All statements are about the mathematical model, not clinical
+  recommendations.
+type: software
+authors:
+  - family-names: Ogawa
+    given-names: Takashi
+    orcid: "https://orcid.org/0009-0001-4735-889X"
+version: 0.1.0
+doi: 10.5281/zenodo.24943269
+date-released: 2026-12-08
+license: Apache-2.0
+keywords:
+  - diagnostic test
+  - predictive value
+  - likelihood ratio
+  - Bayes theorem
+  - Frechet bounds
+  - decision threshold
+  - net benefit
+  - Lean 4
+  - formal verification

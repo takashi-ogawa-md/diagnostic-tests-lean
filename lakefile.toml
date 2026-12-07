@@ -1,0 +1,11 @@
+name = "diagnostic-tests-lean"
+defaultTargets = ["DiagTest"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "DiagTest"
+roots = ["DiagTest", "DiagTest.Basic", "DiagTest.Combination", "DiagTest.Sequential", "DiagTest.Threshold", "DiagTest.Axioms", "DiagTest.Witnesses"]
